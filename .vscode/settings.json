@@ -21,6 +21,7 @@
         "jenkin",
         "loguru",
         "opentelemetry",
+        "preemptible",
         "rootfs",
         "semconv",
         "ultralytics",
