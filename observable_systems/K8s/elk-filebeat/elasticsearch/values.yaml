@@ -89,11 +89,11 @@ esJavaOpts: "" # example: "-Xmx1g -Xms1g"
 
 resources:
   requests:
-    cpu: "100m"
-    memory: "500Mi"
+    cpu: "200m"
+    memory: "512Mi"
   limits:
-    cpu: "100m"
-    memory: "500Mi"
+    cpu: "400m"
+    memory: "1Gi"
 
 initResources: {}
 # limits:

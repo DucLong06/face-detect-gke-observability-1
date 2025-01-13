@@ -6,7 +6,7 @@ metadata:
     app: {{ .Release.Name }}
   namespace: model-serving
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: {{ .Release.Name }}
@@ -23,8 +23,8 @@ spec:
             - containerPort: 8000
           resources:
             limits:
-              memory: 1Gi
-              cpu: 1
-            requests:
               memory: 500Mi
               cpu: 500m
+            requests:
+              memory: 300Mi
+              cpu: 300m

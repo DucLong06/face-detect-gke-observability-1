@@ -50,12 +50,12 @@ podAnnotations: {}
 # iam.amazonaws.com/role: es-cluster
 
 resources:
-  requests:
-    cpu: "1000m"
-    memory: "2Gi"
   limits:
-    cpu: "1000m"
-    memory: "2Gi"
+    cpu: 500m
+    memory: 1Gi
+  requests:
+    cpu: 200m
+    memory: 512Mi
 
 protocol: http
 

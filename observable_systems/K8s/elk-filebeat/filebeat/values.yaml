@@ -52,6 +52,8 @@ daemonset:
   # Only used when updateStrategy is set to "RollingUpdate"
   maxUnavailable: 1
   nodeSelector: {}
+  # nodeSelector:
+  #   kubernetes.io/hostname: "gke_norse-fiber-440714-r4_us-central1_norse-fiber-440714-r4-gke"
   # A list of secrets and their paths to mount inside the pod
   # This is useful for mounting certificates for security other sensitive values
   secretMounts:
@@ -71,10 +73,10 @@ daemonset:
   resources:
     requests:
       cpu: "100m"
-      memory: "100Mi"
+      memory: "300Mi"
     limits:
-      cpu: "1000m"
-      memory: "200Mi"
+      cpu: "500m"
+      memory: "500Mi"
   tolerations: []
 
 deployment:
@@ -143,10 +145,10 @@ deployment:
   resources:
     requests:
       cpu: "100m"
-      memory: "100Mi"
+      memory: "150Mi"
     limits:
-      cpu: "1000m"
-      memory: "200Mi"
+      cpu: "500m"
+      memory: "300Mi"
   tolerations: []
 
 # Replicas being used for the filebeat deployment

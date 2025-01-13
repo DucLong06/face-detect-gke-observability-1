@@ -6,8 +6,8 @@ from ultralytics import YOLO
 from ultralytics.utils.plotting import Annotator, colors
 from loguru import logger
 
-# Initialize the YOLOv8 face detection model
-logger.info("Loading YOLOv8 face detection model")
+# Initialize the YOLOv11 face detection model
+logger.info("Loading YOLOv11 face detection model")
 face_detection_model = YOLO("./models/yolov11n-face.pt")
 logger.info("Face detection model loaded successfully")
 
