@@ -251,14 +251,21 @@ sudo docker start jenkins
 ![Docker Credentials](images/jenkins-credental-dockerhub.gif)
 - GKE service account
 ```bash
-# Create serviceaccount and get token for jenkins 
+# Create service account
 kubectl create serviceaccount model-serving-sa -n model-serving
 
+# Get token (default expiration: 1 hour)
 kubectl create token model-serving-sa -n model-serving
 ```
 ![GKE Credentials](images/jenkins-credential-gke.gif)
-
-3. Set up GKE permissions:
+Note: 
+    - Default token has 1 hour expiration time
+    - To create token with longer duration, use `--duration` flag:
+```bash
+# Example: Create token valid for 1 year 
+kubectl create token model-serving-sa -n model-serving --duration=8760h
+```
+1. Set up GKE permissions:
 ```bash
 # Create admin binding for model-serving-sa service account
 kubectl create clusterrolebinding model-serving-admin-binding \
