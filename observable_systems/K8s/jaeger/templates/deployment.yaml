@@ -17,8 +17,22 @@ spec:
         image: jaegertracing/all-in-one:latest
         ports:
         - containerPort: 6831
+          name: agent-compact
           protocol: UDP
         - containerPort: 16686
+          name: query
+          protocol: TCP
+        - containerPort: 14250
+          name: grpc
+          protocol: TCP
+        - containerPort: 14268
+          name: http-thrift
+          protocol: TCP
+        - containerPort: 4317
+          name: otlp-grpc
+          protocol: TCP
+        - containerPort: 4318
+          name: otlp-http
           protocol: TCP
         resources:
           limits:
@@ -26,4 +40,4 @@ spec:
             memory: 512Mi
           requests:
             cpu: 256m
-            memory: 128Mi  
+            memory: 128Mi 

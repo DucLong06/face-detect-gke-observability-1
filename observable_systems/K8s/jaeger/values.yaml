@@ -1,14 +1,26 @@
-## https://artifacthub.io/packages/helm/jaegertracing/jaeger
-namespace: monitoring 
+## https://medium.com/@blackhorseya/deploying-opentelemetry-and-jaeger-with-helm-on-kubernetes-d86cc8ba0332
+namespace: tracing 
+
 provisionDataStore:
   cassandra: false
-allInOne:
-  enabled: false
+  elasticsearch: false
+  kafka: false 
+
+elasticsearch:
+  enabled: false 
+kafka:
+  enabled: false 
+
 storage:
   type: memory
+
+allInOne:
+  enabled: false
+
 agent:
   enabled: true
 collector:
   enabled: true
 query:
   enabled: true
+
