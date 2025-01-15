@@ -36,6 +36,7 @@ daemonset:
   filebeatConfig:
     filebeat.yml: |
       logging.level: debug
+      path.data: /var/lib/filebeat/data
       filebeat.inputs:
       - type: container
         paths:
@@ -159,7 +160,13 @@ extraContainers: ""
 #   image: busybox
 #   command: ['echo', 'hey']
 
-extraInitContainers: []
+extraInitContainers:
+- name: remove-lock
+  image: busybox
+  command: ['sh', '-c', 'rm -f /usr/share/filebeat/data/*.lock']
+  volumeMounts:
+    - name: data
+      mountPath: /usr/share/filebeat/data
 # - name: dummy-init
 
 # Root directory where Filebeat will write data to in order to persist registry data across pod restarts (file position and other metadata).
