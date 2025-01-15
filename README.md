@@ -265,7 +265,7 @@ Note:
 # Example: Create token valid for 1 year 
 kubectl create token model-serving-sa -n model-serving --duration=8760h
 ```
-1. Set up GKE permissions:
+3. Set up GKE permissions:
 ```bash
 # Create admin binding for model-serving-sa service account
 kubectl create clusterrolebinding model-serving-admin-binding \
